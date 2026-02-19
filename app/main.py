@@ -22,12 +22,13 @@ def main():
         model="anthropic/claude-haiku-4.5",
         messages=[{"role": "user", "content": args.p}],
         tools= [
+            {
             "type":"function",
             "function":{
                 "name":"READ",
                 "description":"Read and return contents of a file",
                 "parameters":{
-                    "type":"Object",
+                    "type":"object",
                     "properties":{
                         "file_path":{
                             "type":"string",
@@ -36,6 +37,7 @@ def main():
                     },
                     "required":["file_path"]
                 }
+            }
             }
         ]
     )
