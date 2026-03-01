@@ -59,5 +59,15 @@ def main():
     else:
         print(chat.choices[0].message.content)
 
+    response = call_llm(messages)
+
+    while response.tool_calls:
+        messages.append(response)
+        for tool_call in response.tool_calls:
+            messages.append(execute_tool_call(tool_call))
+        response = call_llm(messages)
+
+    print(response.content)
+
 if __name__ == "__main__":
     main()
